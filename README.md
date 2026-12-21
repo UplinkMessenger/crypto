@@ -1,4 +1,4 @@
-[![Uplink Crypto · View the latest CI results](https://raw.githubusercontent.com/UplinkMessenger/Uplink/project-status/uplink-crypto.svg)](https://uplinkmessenger.com/tests/?repo=uplink-crypto)
+[![Uplink Crypto · View the latest CI results](https://raw.githubusercontent.com/UplinkMessenger/Uplink/project-status/crypto.svg)](https://uplinkmessenger.com/tests/?repo=crypto)
 
 Uplink uses this Dart library to encrypt messages, files and backups.
 
