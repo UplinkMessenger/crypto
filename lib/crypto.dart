@@ -213,7 +213,7 @@ class NetCrypto {
   /// [verify], with the answer remembered for the same key, message and signature (it can be no other): for what is
   /// asked again and again of the same grant while a screen is drawn, a role's or an admin's. A check is several
   /// milliseconds of arithmetic in Dart, and was made anew for every message row at every build
-  /// (docs/performance-audit.md, finding 7). The newest [_mostChecks] answers are kept.
+  /// (docs/reports/performance-audit.md, finding 7). The newest [_mostChecks] answers are kept.
   static bool verifyOnce(List<int> publicKey, List<int> message, List<int> signature) {
     // Only a key and a signature of the right lengths are remembered or looked up: the three are joined to make the
     // name an answer is kept under, and with any other length a different key, signature and message could spell the

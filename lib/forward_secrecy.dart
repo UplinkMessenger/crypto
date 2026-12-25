@@ -11,7 +11,7 @@ import 'ml_kem.dart';
 import 'save_timer.dart';
 
 /// Forward secrecy for what goes between friends, and between an account's own devices (GMFB-26, from the Uplink gap
-/// review: "Forward secrecy and key rotation for friends and circles"). docs/FORWARD_SECRECY.md is the whole design;
+/// review: "Forward secrecy and key rotation for friends and circles"). docs/security/forward-secrecy.md is the whole design;
 /// this is its working part.
 ///
 /// **Why it is needed.** Until now a packet to a friend was sealed with the pair's key (NetCrypto.netKey), which comes
@@ -45,7 +45,7 @@ import 'save_timer.dart';
 /// to | device | prekey | one-off public). The envelope is sealed with AES-256-GCM under the content key, with every
 /// byte before it, from and to as its additional data, so no entry can be swapped for another's.
 ///
-/// **Post-quantum** (docs/POST_QUANTUM.md). Each prekey has an ML-KEM-768 key pair beside it (packages/uplink_crypto/lib/ml_kem.dart),
+/// **Post-quantum** (docs/security/post-quantum.md). Each prekey has an ML-KEM-768 key pair beside it (packages/uplink_crypto/lib/ml_kem.dart),
 /// made with
 /// it and deleted with it. Where post-quantum is used with an account ([pqWith]: this device's choice, [wantsPq], or
 /// theirs, or a sibling's) and every device sealed for has offered its ML-KEM key, each entry also carries an ML-KEM
@@ -390,7 +390,7 @@ class ForwardSecrecy {
 
   /// Whether post-quantum is used with [peer] (this account's own, [me], for copies to its siblings): this device is
   /// set to it, or a device of theirs says it is, or one of this account's other devices does. Either end turning it
-  /// on is enough, both ways, and one device of an account for all of it (docs/POST_QUANTUM.md, "When it is used").
+  /// on is enough, both ways, and one device of an account for all of it (docs/security/post-quantum.md, "When it is used").
   bool pqWith(String peer, {required String me}) => wantsPq || _wantsPq(peer) || (peer != me && _wantsPq(me));
 
   /// Whether another device of this account ([me]) is set to post-quantum: then it is used here too, whatever this
@@ -901,7 +901,7 @@ class MemoryFsStore implements FsStore {
 }
 
 /// A device's prekey, as it offers it: whose device, which prekey, its public half (33 bytes), when it was made; and,
-/// for post-quantum (docs/POST_QUANTUM.md), its ML-KEM-768 encapsulation key where it was offered ([kem], `q`), the
+/// for post-quantum (docs/security/post-quantum.md), its ML-KEM-768 encapsulation key where it was offered ([kem], `q`), the
 /// prekeys of the other side's devices whose ML-KEM keys that device holds ([holds], `h`), and whether that device is
 /// set to post-quantum ([wants], `w`). A build from before reads none of the three, and loses nothing.
 class FsBundle {

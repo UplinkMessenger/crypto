@@ -6,7 +6,7 @@ import 'dart:typed_data';
 /// pointycastle's Keccak keeps each 64-bit lane as an object of two halves and makes new ones as it goes, about 22 µs a
 /// permutation on a Mac; ML-KEM-768 runs about 50 permutations for a key, an encapsulation or a decapsulation, so
 /// hashing was most of its time (1.1 to 1.3 ms each, against Go's 25 µs). Here the 25 lanes are local variables and the
-/// 24 rounds are unrolled (tool/keccak_gen.py writes [_permute64] and [_permute32]):
+/// 24 rounds are unrolled (tool/vectors/keccak_gen.py writes [_permute64] and [_permute32]):
 ///
 /// - on a phone or computer (the Dart VM, 64-bit integers that wrap), each lane is one int, kept in an [Int64List];
 /// - in a browser (JavaScript, exact to 2^53 and with 32-bit `<<`, `>>>` and `&`), each lane is two 32-bit halves in a

@@ -21,7 +21,7 @@ import 'ml_kem_native.dart';
 /// written for both.
 ///
 /// test/ml_kem_test.dart holds it to two implementations made apart from it: Go 1.26's crypto/mlkem, whose keys,
-/// ciphertexts, shared secrets and rejection values from fixed seeds tool/ml_kem_vectors.go writes to
+/// ciphertexts, shared secrets and rejection values from fixed seeds tool/vectors/ml_kem_vectors.go writes to
 /// test/vectors/ml_kem_768.json (with Go's own 100-round accumulated test), and OpenSSL 3.5 or later, asked live
 /// for keys from seeds and to encapsulate to and decapsulate from this one.
 ///
